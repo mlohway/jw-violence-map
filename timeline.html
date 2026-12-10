@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incidents over time — Violence and persecution against Jehovah’s Witnesses</title>
+<style>
+/* Layout: forum board shell. Header bar, nav panel, then a two-column body (map box + filter box), topic-list of incidents, stats, footer. Single light theme by design. */
+:root{
+  --page:#f5f7fa; --panel:#ffffff; --bg1:#ecf3f7; --bg2:#e1ebf2; --navbar:#cadceb;
+  --ink:#333333; --muted:#536482; --link:#105289; --linkhover:#d31141; --line:#ccd9e6;
+  --head1:#6aceff; --head2:#0076b1; --head3:#12a3eb;
+  --aqua1:#e9f8ff; --aqua2:#9fd8f2; --sea1:#d9f1fb; --sea2:#a7d9ee;
+  --land1:#fbfdff; --land2:#e6eff6; --landline:#8fb3cc;
+  --red:#aa0000; --green:#00aa00;
+  --c1:#d61f1f; --c2:#f08a00; --c3:#7b3fc4; --c4:#1e73c9; --c5:#14a37f; --c6:#d1501b; --c7:#6f7f8f; --c8:#d12a8a; --c9:#5aa31c; --c10:#0e98b8; --c11:#9a5a12;
+  --mixed:#1b3d5c; --other:#8a96a6;
+  --body:Verdana, "Lucida Grande", Helvetica, Arial, sans-serif;
+  --display:"Trebuchet MS", "Lucida Grande", Verdana, Helvetica, Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:12px/1.4 var(--body);padding:12px 16px 24px}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--linkhover);text-decoration:underline}
+#wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+
+/* header bar */
+.headerbar{border-radius:7px;padding:12px 16px;color:#fff;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:linear-gradient(180deg,var(--head1) 0%,var(--head3) 45%,var(--head2) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.logo{width:64px;height:64px;flex:none}
+.sitename{display:flex;flex-direction:column;gap:2px;flex:1;min-width:240px}
+.sitename h1{font:bold 22px/1.15 var(--display);margin:0;color:#fff;text-shadow:0 1px 1px rgba(0,40,80,.45)}
+.sitename p{margin:0;font-size:12px;color:#e6f6ff;font-weight:bold}
+.kicker{font:bold 10px var(--body);text-transform:uppercase;letter-spacing:.06em;color:#d3f0ff}
+.searchbox{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.searchbox .row{display:flex;gap:4px}
+.searchbox input{width:220px;height:22px;font:12px var(--body);color:#333;-webkit-text-fill-color:#333;caret-color:#333;-webkit-appearance:none;appearance:none;padding:2px 5px 2px 20px;border:1px solid #0b5f8f;border-radius:2px;background-color:#fff;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='5' cy='5' r='3.5' fill='none' stroke='%23536482' stroke-width='1.5'/%3E%3Cpath d='M7.6 7.6l3 3' stroke='%23536482' stroke-width='1.6'/%3E%3C/svg%3E") 4px 50% no-repeat}
+.searchbox a{color:#fff;font-size:11px}
+.searchbox a:hover{color:#fff}
+
+/* glossy buttons */
+.btn{font:11px var(--body);color:#105289;border:1px solid #8aa9c4;border-radius:3px;padding:2px 8px;cursor:pointer;
+  background:linear-gradient(180deg,#ffffff 0%,#eef4f9 48%,#d6e6f3 52%,#e9f1f8 100%)}
+.btn:hover{border-color:#0076b1;color:#d31141}
+.btn.go{color:#1d4d06;border-color:#6ea83b;background:linear-gradient(180deg,#f4ffe9 0%,#d7f2b6 48%,#b6e27f 52%,#d7f2b6 100%)}
+
+/* nav panel */
+.navbar{border-radius:7px;padding:4px 10px;background:var(--navbar)}
+.navbar ul{list-style:none;margin:0;padding:6px 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.navbar .right{margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.navbar label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.pagetabs{display:flex;gap:4px;align-items:center;padding-right:10px;margin-right:2px;border-right:1px solid #9fbdd6}
+.pagetabs .btn{font-weight:bold;text-decoration:none}
+.pagetabs .btn.cur{color:#fff;border-color:#0b5f8f;background:linear-gradient(180deg,var(--head1) 0%,var(--head3) 45%,var(--head2) 100%);cursor:default}
+.ico{width:14px;height:14px;vertical-align:-3px;margin-right:3px}
+select{font:11px var(--body);color:#333;border:1px solid #8aa9c4;border-radius:2px;padding:1px 2px;background:#fff}
+
+.info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;color:var(--muted);font-size:11px;padding:0 2px}
+.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:11px;padding:2px 2px 0}
+.links span.dot{color:#536482}
+
+/* forum boxes */
+.forumbg{border-radius:7px;padding:5px;background:linear-gradient(180deg,var(--head3) 0,var(--head2) 34px,var(--head2) 100%)}
+.forumbg > .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;font:bold 10px var(--body);text-transform:uppercase;padding:4px 6px 7px;letter-spacing:.02em}
+.forumbg > .hd .sub{font-weight:normal;text-transform:none;color:#dff3ff}
+.inner{background:var(--bg1);border-radius:4px;overflow:hidden}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;align-items:start}
+
+/* map */
+#mapwrap{position:relative;height:560px;background:linear-gradient(180deg,var(--sea1),var(--sea2))}
+svg#map{width:100%;height:100%;display:block;cursor:grab}
+svg#map:active{cursor:grabbing}
+.state{stroke:var(--landline);stroke-width:.8}
+.pin{cursor:pointer}
+.pin text{font:bold 10px var(--body);fill:#fff;pointer-events:none;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px}
+.pin.sel .ring{stroke:#ffde00;stroke-width:3}
+.pin:focus{outline:none}
+.pin:focus-visible .ring{stroke:#ffde00;stroke-width:3}
+.opin path{fill:var(--other);stroke:#fff;cursor:pointer}
+#zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:3px}
+#zoomctl .btn{width:28px;height:26px;padding:0;font-size:14px;font-weight:bold}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+#legend{position:absolute;left:10px;bottom:10px;max-width:250px;background:rgba(255,255,255,.92);border:1px solid #8fb3cc;border-radius:5px;padding:6px 8px;font-size:10px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 3px rgba(0,60,100,.2)}
+#legend .k{display:flex;gap:6px;align-items:center}
+#legend .sw{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 0 0 1px rgba(0,0,0,.15)}
+#legend b{font-family:var(--display);color:#105289;font-size:11px}
+
+/* filters */
+.fieldset{border-bottom:1px solid #fff;padding:6px 8px}
+.fieldset:last-child{border-bottom:0}
+.fieldset:nth-child(odd){background:var(--bg2)}
+details summary{cursor:pointer;font:bold 11px var(--display);color:#105289;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"[+]";color:#536482;font:10px var(--body)}
+details[open] summary::after{content:"[–]"}
+.opts{display:flex;flex-direction:column;gap:2px;margin-top:5px}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px}
+.opts label .n{margin-left:auto;color:var(--muted);font-size:10px}
+.opts input{margin:0}
+.mini{display:flex;gap:6px;margin-top:5px}
+.countbar{padding:8px;font-size:11px;color:var(--muted);background:#fff;border-bottom:1px solid var(--line)}
+.countbar b{color:#000;font-size:12px}
+
+/* topic list */
+table.topiclist{width:100%;border-collapse:collapse;font-size:11px}
+table.topiclist thead th{color:#fff;font:bold 10px var(--body);text-transform:uppercase;text-align:left;padding:3px 6px;background:transparent}
+.listbox{max-height:520px;overflow-y:auto;background:var(--bg1);border-radius:4px}
+table.topiclist tbody tr{cursor:pointer}
+table.topiclist tbody tr:nth-child(odd){background:var(--bg1)}
+table.topiclist tbody tr:nth-child(even){background:var(--bg2)}
+table.topiclist tbody tr:hover{background:#f6f4d0}
+table.topiclist td{padding:5px 6px;border-bottom:1px solid #fff;vertical-align:top}
+table.topiclist td.c{border-left:1px solid #fff;text-align:center;white-space:nowrap;color:#4c5d77}
+.topictitle{font:bold 12px var(--display);color:#105289}
+tr:hover .topictitle{color:#d31141}
+.topicicon{width:18px;height:18px;border-radius:50%;display:inline-block;vertical-align:-4px;margin-right:6px;
+  box-shadow:inset 0 3px 3px rgba(255,255,255,.65),inset 0 -2px 3px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.2)}
+.desc{color:#4c5d77;font-size:10px;margin-left:24px}
+
+/* stats */
+.section h3{font:bold 11px var(--display);text-transform:uppercase;color:#115098;border-bottom:1px solid #ccc;margin:10px 0 4px;padding-bottom:2px}
+.section p{margin:0 0 3px;color:#333;font-size:11px}
+.section .u-red{color:var(--red);font-weight:bold}
+.section .u-green{color:var(--green);font-weight:bold}
+
+.footer{border-radius:7px;background:var(--navbar);padding:7px 10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11px}
+.copyright{text-align:center;color:#555;font-size:10px;padding:4px}
+
+/* post viewer */
+#overlay{position:fixed;inset:0;background:rgba(10,40,70,.35);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:10;overflow-y:auto}
+#overlay.open{display:flex}
+#viewer{width:min(820px,100%);background:#fff;border-radius:7px;padding:6px;box-shadow:0 6px 24px rgba(0,40,80,.35)}
+#viewer .vt{border-radius:5px;padding:7px 10px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:linear-gradient(180deg,var(--head1),var(--head3) 45%,var(--head2))}
+#viewer .vt h2{margin:0;font:bold 15px var(--display);text-shadow:0 1px 1px rgba(0,40,80,.4)}
+#viewer .crumbline{font-size:11px;color:var(--muted);padding:6px 4px}
+.post{border-radius:7px;padding:8px 10px;margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:12px}
+.post.bg1{background:var(--bg1)} .post.bg2{background:var(--bg2)}
+.postbody h3{margin:0 0 2px;font:bold 13px var(--display);color:#105289}
+.author{font-size:10px;color:#4c5d77;margin-bottom:6px;border-bottom:1px solid #fff;padding-bottom:4px}
+.content{font-size:12px;line-height:1.5;max-width:65ch}
+.content p{margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.chip{font-size:10px;padding:1px 6px;border-radius:9px;color:#fff;box-shadow:inset 0 2px 2px rgba(255,255,255,.45)}
+.signature{border-top:1px solid #ccc;margin-top:8px;padding-top:4px;font-size:10px;color:#666;font-style:italic}
+.postprofile{border-left:1px solid #fff;padding-left:10px;font-size:10px;color:#4c5d77;display:flex;flex-direction:column;gap:3px}
+.postprofile .avatar{width:56px;height:56px;border-radius:50%;margin-bottom:4px;display:flex;align-items:center;justify-content:center;color:#fff;font:bold 13px var(--display);text-shadow:0 1px 1px rgba(0,0,0,.4);box-shadow:inset 0 6px 8px rgba(255,255,255,.7),inset 0 -4px 6px rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.25)}
+.postprofile b{color:#000}
+.postprofile .rank{color:var(--red);font-weight:bold;font-size:11px}
+
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px dotted #d31141;outline-offset:1px}
+@media (max-width:860px){
+  .columns{grid-template-columns:1fr}
+  #mapwrap{height:420px}
+  .post{grid-template-columns:1fr}
+  .postprofile{border-left:0;border-top:1px solid #fff;padding:6px 0 0}
+  .searchbox{align-items:flex-start}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* timeline charts */
+.chartinner{background:#fff;padding:6px 8px 4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .axis text{font:10px var(--body);fill:#536482}
+.chart .axis path,.chart .axis line{stroke:#c9d6e2}
+.chart .grid line{stroke:#e6edf3}
+.chart .grid path{display:none}
+.chart .ytitle{font:10px var(--body);fill:#536482}
+.chart .col{cursor:pointer}
+.chart .col .hit{fill:transparent}
+.chart .col:hover .hit,.chart .col.sel .hit{fill:rgba(255,222,0,.22)}
+.chart .col:focus{outline:none}
+.chart .col:focus-visible .hit{fill:rgba(255,222,0,.35)}
+.chart .ev line{stroke:#7a8899;stroke-width:1;stroke-dasharray:3 3}
+.chart .ev text{font:10px var(--body);fill:#333;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.chart .peak{font:bold 10px var(--body);fill:#333;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.note{margin:2px 0 4px;font-size:10px;color:var(--muted)}
+.tlegend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:11px;color:#333}
+.tlegend .k{display:inline-flex;gap:5px;align-items:center}
+.tlegend .sw{width:11px;height:11px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+#tip{position:fixed;pointer-events:none;z-index:20;display:none;background:#fff;border:1px solid #8fb3cc;border-radius:5px;padding:6px 8px;font-size:11px;box-shadow:0 2px 8px rgba(0,40,80,.25);min-width:170px}
+#tip b.t{display:block;font:bold 12px var(--display);color:#105289;margin-bottom:3px}
+#tip .r{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#tip .r span:first-child{display:inline-flex;gap:5px;align-items:center}
+#tip .sw{width:9px;height:9px;border-radius:2px;display:inline-block}
+.tablewrap{display:none;max-height:360px;overflow:auto}
+.tablewrap table{border-collapse:collapse;font-size:10px;width:100%}
+.tablewrap th,.tablewrap td{border-bottom:1px solid #e1ebf2;padding:2px 5px;text-align:right;white-space:nowrap}
+.tablewrap th:first-child,.tablewrap td:first-child{text-align:left}
+.tablewrap thead th{position:sticky;top:0;background:var(--bg2);color:#105289}
+body.tables .tablewrap{display:block}
+body.tables .chart{display:none}
+.famchip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="headerbar">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <radialGradient id="lg1" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#e9fbff"/><stop offset=".5" stop-color="#57c2f0"/><stop offset="1" stop-color="#0a5f96"/></radialGradient>
+        <linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="28" fill="url(#lg1)" stroke="#fff" stroke-width="2"/>
+      <path d="M14 30c5-6 12-8 18-6s9 7 15 4 4 8-2 12-15 4-20 0-12-4-11-10z" fill="#7fd46a" opacity=".9"/>
+      <path d="M32 14c-6 0-11 5-11 11 0 8 11 21 11 21s11-13 11-21c0-6-5-11-11-11z" fill="#d61f1f" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="32" cy="25" r="4" fill="#fff"/>
+      <ellipse cx="28" cy="16" rx="18" ry="10" fill="url(#lg2)"/>
+    </svg>
+    <div class="sitename">
+      <span class="kicker">History 4245 · Nazi Germany and the Holocaust</span>
+      <h1>Violence and persecution against Jehovah’s Witnesses: incidents over time</h1>
+      <p>Milo Hathaway</p>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <ul>
+      <li class="pagetabs" aria-label="Pages"><a class="btn" href="index.html">United States, 1935–1950</a><a class="btn" href="germany.html">Germany, 1933–1950</a><span class="btn cur" aria-current="page">Over time</span></li>
+      <li><label for="bin">Group by</label>
+        <select id="bin"><option value="year">Year</option><option value="quarter">Quarter</option><option value="month" selected>Month</option></select></li>
+      <li><label for="mode">Count</label>
+        <select id="mode"><option value="primary">Each incident once (most severe type)</option><option value="all">Every type an incident involves</option></select></li>
+      <li><label><input type="checkbox" id="markers" checked> Key events</label></li>
+      <li class="right">
+        <label><input type="checkbox" id="tables"> Show as tables</label>
+        <a href="#about">About these charts</a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="info"><span>Hover a bar for its breakdown · click it to list the incidents</span><span>Chart data last updated: Dec 9, 2026</span></div>
+  <div class="links"><span id="legendtop" class="tlegend" aria-label="Legend"></span></div>
+
+  <div class="forumbg" id="card-us">
+    <div class="hd"><span>United States</span><span class="sub"><label>Span <select class="span" data-c="us"><option value="core" selected>1939–1943</option><option value="full">Full span</option></select></label></span></div>
+    <div class="inner chartinner"><div class="chart" id="chart-us"></div><div class="tablewrap" id="table-us"></div><p class="note" id="note-us"></p></div>
+  </div>
+  <div class="forumbg" id="list-us-box" hidden>
+    <div class="hd"><span id="list-us-title"></span><span class="sub"><a href="#" class="closelist" data-c="us">Close [x]</a></span></div>
+    <div class="listbox"><table class="topiclist"><tbody id="list-us"></tbody></table></div>
+  </div>
+
+  <div class="forumbg" id="card-de">
+    <div class="hd"><span>Germany (with annexed and occupied territory, and the Soviet zone / GDR)</span><span class="sub"><label>Span <select class="span" data-c="de"><option value="full" selected>1933–1950</option><option value="nazi">1933–1945</option><option value="post">1945–1950</option></select></label></span></div>
+    <div class="inner chartinner"><div class="chart" id="chart-de"></div><div class="tablewrap" id="table-de"></div><p class="note" id="note-de"></p></div>
+  </div>
+  <div class="forumbg" id="list-de-box" hidden>
+    <div class="hd"><span id="list-de-title"></span><span class="sub"><a href="#" class="closelist" data-c="de">Close [x]</a></span></div>
+    <div class="listbox"><table class="topiclist"><tbody id="list-de"></tbody></table></div>
+  </div>
+
+  <div class="section" id="about">
+    <h3>About these charts</h3>
+    <p>Each bar counts rows in the two incident datasets, placed by the first date each row gives. Most rows record a single incident, but some cover a whole campaign or a decree (the Muskogee arrests, 204 in all, are one row), so bar heights show how often the sources record persecution, not how many people suffered it. Both datasets lean on a few books (Peters for the United States, Garbe for Germany), and the peaks partly follow where those authors looked closely.</p>
+    <p>To make the two countries comparable, the detailed types on the maps are grouped into seven families shared by both charts. In “each incident once” mode a row takes the most severe family it involves (killing, then mob and physical violence, then arrest, prison and camps, then expulsion and property, then family, school and livelihood, then threats and surveillance, then legal and official action). In “every type” mode a row counts once in each family it involves, so bars add up to more than the number of incidents.</p>
+    <p>Rows dated only by year leave the month and quarter views; rows dated only to a decade, or undated, leave every view. The note under each chart says how many.</p>
+    <h3>Sources</h3>
+    <p>United States: Smith, “Mass violence against Jehovah’s Witnesses, 1940–1942” (2015) <span class="dot">•</span> ACLU, <i>The Persecution of Jehovah’s Witnesses</i> (1941) <span class="dot">•</span> Peters, <i>Judging Jehovah’s Witnesses</i> (2000) <span class="dot">•</span> Fox (2016) <span class="dot">•</span> Watch Tower <i>Yearbooks</i> 1941–43. Germany: Garbe, <i>Between Resistance and Martyrdom</i> (2008) <span class="dot">•</span> Hesse, ed., <i>Persecution and Resistance of Jehovah’s Witnesses during the Nazi Regime</i> (2001) <span class="dot">•</span> Watch Tower <i>Yearbooks</i> 1941–43.</p>
+  </div>
+
+  <div class="footer"><span><a href="#">▲ Back to top</a></span><span><a href="index.html">United States map</a> <span class="dot">•</span> <a href="germany.html">Germany map</a> <span class="dot">•</span> All dates as given in sources</span></div>
+  <div class="copyright">Milo Hathaway · History 4245: Nazi Germany and the Holocaust · Powered by D3.js</div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const FAM = [
+  {k:"Killing / death in custody", c:"#ec4647"},
+  {k:"Arrest, prison & camps", c:"#257de0"},
+  {k:"Mob & physical violence", c:"#f47230"},
+  {k:"Expulsion & property", c:"#00b894"},
+  {k:"Legal & official action", c:"#6a4ce2"},
+  {k:"Family, school & livelihood", c:"#f2a600"},
+  {k:"Threats & surveillance", c:"#ee7fac"},
+];
+const SEVERITY = ["Killing / death in custody","Mob & physical violence","Arrest, prison & camps","Expulsion & property","Family, school & livelihood","Threats & surveillance","Legal & official action"];
+const CATMAP = {
+  // United States
+  "Physical assault":"Mob & physical violence","Mob action":"Mob & physical violence","Property attack":"Expulsion & property",
+  "Arrest / detention":"Arrest, prison & camps","Expulsion / banishment":"Expulsion & property","Threats / intimidation":"Threats & surveillance",
+  "Official / legal action":"Legal & official action","Children / schools":"Family, school & livelihood","Employment / relief":"Family, school & livelihood",
+  "Draft / military":"Arrest, prison & camps","Press / incitement":"Legal & official action",
+  // Germany
+  "Killing / death in custody":"Killing / death in custody","Physical assault / torture":"Mob & physical violence","Mob / party vigilantism":"Mob & physical violence",
+  "Arrest / imprisonment":"Arrest, prison & camps","Concentration camp":"Arrest, prison & camps","Military service / objection":"Arrest, prison & camps",
+  "Eviction / deportation":"Expulsion & property","Property raid / confiscation":"Expulsion & property","Children / family / schools":"Family, school & livelihood",
+  "Employment / welfare":"Family, school & livelihood","Threats / humiliation":"Threats & surveillance","Surveillance / informers":"Threats & surveillance"
+};
+const COLOR = Object.fromEntries(FAM.map(f => [f.k, f.c]));
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const EVENTS = {
+  us: [
+    {d:"1940-06-03", t:"Gobitis ruling (June 3, 1940)"},
+    {d:"1940-06-22", t:"France signs armistice (June 22)"},
+    {d:"1940-09-16", t:"Draft law (Sept. 16, 1940)"},
+    {d:"1941-12-07", t:"Pearl Harbor (Dec. 7, 1941)"},
+    {d:"1943-06-14", t:"Barnette overrules Gobitis (June 14, 1943)"},
+  ],
+  de: [
+    {d:"1933-01-30", t:"Hitler chancellor (Jan. 30, 1933)"},
+    {d:"1935-04-01", t:"Reich-wide ban (Apr. 1, 1935)"},
+    {d:"1936-08-28", t:"Gestapo mass arrests (Aug. 1936)"},
+    {d:"1936-12-12", t:"Lucerne leaflet action (Dec. 12, 1936)"},
+    {d:"1939-09-01", t:"War begins (Sept. 1, 1939)"},
+    {d:"1945-05-08", t:"Germany surrenders (May 8, 1945)"},
+    {d:"1950-08-30", t:"GDR arrests and ban (Aug. 30, 1950)"},
+  ]
+};
+const SPANS = {
+  us: {core:[1939, 1943], full:null},
+  de: {full:[1933, 1950], nazi:[1933, 1945], post:[1945, 1950]}
+};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function parseWhen(d) {
+  const s = d["Date (as given)"] || "";
+  const y = d._year;
+  if (!/^\d{4}$/.test(y)) return {year:null, month:null, decade:/^\d{4}s$/.test(y)};
+  const firstYear = s.search(/1[89]\d\d/);
+  const before = firstYear >= 0 ? s.slice(0, firstYear) : s;
+  const m = before.match(/\b(Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)/);
+  const mi = m ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(m[1].slice(0, 3)) : -1;
+  return {year:+y, month: mi >= 0 ? mi : null, decade:false};
+}
+function families(d) {
+  const fams = [...new Set((d._cats || []).map(c => CATMAP[c]).filter(Boolean))];
+  return fams.length ? fams : ["Legal & official action"];
+}
+const primary = d => SEVERITY.find(f => families(d).includes(f));
+
+let DATA = {us:[], de:[]};
+const state = {bin:"month", mode:"primary", markers:true, span:{us:"core", de:"full"}, sel:{us:null, de:null}};
+
+function binKey(w, bin) {
+  if (bin === "year") return {key:`${w.year}`, start:new Date(w.year, 0, 1), end:new Date(w.year + 1, 0, 1), label:`${w.year}`};
+  if (w.month === null) return null;
+  if (bin === "quarter") { const q = Math.floor(w.month / 3); return {key:`${w.year}-Q${q + 1}`, start:new Date(w.year, q * 3, 1), end:new Date(w.year, q * 3 + 3, 1), label:`Q${q + 1} ${w.year}`}; }
+  return {key:`${w.year}-${w.month}`, start:new Date(w.year, w.month, 1), end:new Date(w.year, w.month + 1, 1), label:`${MONTHS[w.month]} ${w.year}`};
+}
+
+function build(c) {
+  const recs = DATA[c];
+  const spanYears = SPANS[c][state.span[c]];
+  const bins = new Map();
+  let noYear = 0, decade = 0, yearOnly = 0, outside = 0;
+  for (const d of recs) {
+    const w = d._when;
+    if (w.decade) { decade++; continue; }
+    if (w.year === null) { noYear++; continue; }
+    if (spanYears && (w.year < spanYears[0] || w.year > spanYears[1])) { outside++; continue; }
+    const b = binKey(w, state.bin);
+    if (!b) { yearOnly++; continue; }
+    if (!bins.has(b.key)) bins.set(b.key, {...b, counts:Object.fromEntries(FAM.map(f => [f.k, 0])), recs:[]});
+    const e = bins.get(b.key);
+    e.recs.push(d);
+    if (state.mode === "primary") e.counts[primary(d)]++;
+    else for (const f of families(d)) e.counts[f]++;
+  }
+  let lo, hi;
+  if (spanYears) { lo = spanYears[0]; hi = spanYears[1]; }
+  else { const ys = recs.map(d => d._when.year).filter(y => y); lo = d3.min(ys); hi = d3.max(ys); }
+  return {bins:[...bins.values()].sort((a, b) => a.start - b.start), lo, hi, noYear, decade, yearOnly, outside};
+}
+
+const tip = document.getElementById("tip");
+function showTip(ev, b) {
+  const total = d3.sum(FAM, f => b.counts[f.k]);
+  tip.innerHTML = `<b class="t">${esc(b.label)}</b>` +
+    `<div class="r"><span>${state.mode === "primary" ? "Incidents" : "Type mentions"}</span><b>${total}</b></div>` +
+    FAM.filter(f => b.counts[f.k]).map(f => `<div class="r"><span><i class="sw" style="background:${f.c}"></i>${esc(f.k)}</span><span>${b.counts[f.k]}</span></div>`).join("") +
+    `<div style="color:#536482;margin-top:3px;font-size:10px">Click to list ${b.recs.length} incident${b.recs.length === 1 ? "" : "s"}</div>`;
+  tip.style.display = "block";
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+
+function draw(c) {
+  const host = document.getElementById(`chart-${c}`);
+  const {bins, lo, hi, noYear, decade, yearOnly, outside} = build(c);
+  const W = Math.max(560, host.clientWidth || 1100), H = 300;
+  const m = {t: state.markers ? 58 : 14, r: 14, b: 26, l: 40};
+  const x = d3.scaleTime().domain([new Date(lo, 0, 1), new Date(hi + 1, 0, 1)]).range([m.l, W - m.r]);
+  const totals = bins.map(b => d3.sum(FAM, f => b.counts[f.k]));
+  const y = d3.scaleLinear().domain([0, Math.max(1, d3.max(totals) || 1)]).nice().range([H - m.b, m.t]);
+  host.innerHTML = "";
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`)
+    .attr("role", "img").attr("aria-label", `${c === "us" ? "United States" : "Germany"}: incidents per ${state.bin}, stacked by type`);
+  svg.append("g").attr("class", "grid").attr("transform", `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(""));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format("d")));
+  const years = hi - lo + 1;
+  const xt = d3.axisBottom(x).ticks(d3.timeYear.every(years > 12 ? 2 : 1)).tickFormat(d3.timeFormat("%Y"));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(xt);
+  svg.append("text").attr("class", "ytitle").attr("x", 4).attr("y", m.t - 6).text(state.mode === "primary" ? "Incidents" : "Type mentions");
+
+  if (state.markers) {
+    const evs = EVENTS[c].map(e => ({...e, date:new Date(e.d)})).filter(e => e.date >= x.domain()[0] && e.date <= x.domain()[1]);
+    const g = svg.append("g").attr("class", "ev");
+    const rowsEnd = [-Infinity, -Infinity, -Infinity];
+    for (const e of evs) {
+      const px = x(e.date);
+      const tw = e.t.length * 5.6 + 6;
+      const anchorRight = px + tw > W - m.r;
+      const x0 = anchorRight ? px - tw : px;
+      let row = rowsEnd.findIndex(end => x0 > end + 6);
+      if (row < 0) row = rowsEnd.indexOf(Math.min(...rowsEnd));
+      rowsEnd[row] = anchorRight ? px : px + tw;
+      const ty = 12 + row * 14;
+      g.append("line").attr("x1", px).attr("x2", px).attr("y1", ty + 3).attr("y2", H - m.b);
+      g.append("text").attr("x", anchorRight ? px - 3 : px + 3).attr("y", ty).attr("text-anchor", anchorRight ? "end" : "start").text(e.t);
+    }
+  }
+
+  const cols = svg.append("g").selectAll("g").data(bins).join("g")
+    .attr("class", b => "col" + (state.sel[c] === b.key ? " sel" : ""))
+    .attr("tabindex", 0).attr("role", "button")
+    .attr("aria-label", (b, i) => `${b.label}: ${totals[i]}`);
+  cols.append("rect").attr("class", "hit")
+    .attr("x", b => x(b.start)).attr("width", b => Math.max(2, x(b.end) - x(b.start)))
+    .attr("y", m.t).attr("height", H - m.b - m.t);
+  cols.each(function (b) {
+    const g = d3.select(this);
+    const bw = x(b.end) - x(b.start);
+    const pad = bw > 10 ? Math.min(6, bw * 0.15) : (bw > 3 ? 0.5 : 0);
+    const x0 = x(b.start) + pad, w = Math.max(1, bw - pad * 2);
+    let acc = 0;
+    const segs = FAM.filter(f => b.counts[f.k]).map(f => { const s = {f, y0:acc, y1:acc + b.counts[f.k]}; acc = s.y1; return s; });
+    segs.forEach((s, i) => {
+      const top = y(s.y1), bot = y(s.y0);
+      const gap = (i > 0 && bot - top > 3) ? 2 : 0;
+      const h = Math.max(0.5, bot - top - gap);
+      const isTop = i === segs.length - 1;
+      const r = isTop ? Math.min(4, w / 2, h) : 0;
+      const y0 = top, y1 = top + h;
+      g.append("path").attr("fill", s.f.c)
+        .attr("d", `M${x0},${y1}V${y0 + r}Q${x0},${y0} ${x0 + r},${y0}H${x0 + w - r}Q${x0 + w},${y0} ${x0 + w},${y0 + r}V${y1}Z`);
+    });
+  });
+  cols.on("mousemove", (ev, b) => showTip(ev, b)).on("mouseleave", hideTip)
+    .on("click", (ev, b) => select(c, b))
+    .on("keydown", (ev, b) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(c, b); } })
+    .on("focus", function (ev, b) { const r = this.getBoundingClientRect(); showTip({clientX:r.right, clientY:r.top + 20}, b); })
+    .on("blur", hideTip);
+
+  // label the tallest bar
+  if (bins.length) {
+    const i = d3.maxIndex(totals);
+    const b = bins[i];
+    svg.append("text").attr("class", "peak").attr("text-anchor", "middle")
+      .attr("x", (x(b.start) + x(b.end)) / 2).attr("y", y(totals[i]) - 4).text(`${b.label}: ${totals[i]}`);
+  }
+
+  const shown = d3.sum(bins, b => b.recs.length);
+  const parts = [`${shown} of ${DATA[c].length} incidents shown.`];
+  if (outside) parts.push(`${outside} outside this span`);
+  if (yearOnly) parts.push(`${yearOnly} dated only to the year (see the year view)`);
+  if (decade) parts.push(`${decade} dated only to a decade`);
+  if (noYear) parts.push(`${noYear} undated`);
+  document.getElementById(`note-${c}`).textContent = parts.length > 1 ? parts[0] + " Not shown: " + parts.slice(1).join("; ") + "." : parts[0];
+  drawTable(c, bins, totals);
+}
+
+function drawTable(c, bins, totals) {
+  const fams = FAM.filter(f => bins.some(b => b.counts[f.k]));
+  document.getElementById(`table-${c}`).innerHTML =
+    `<table><thead><tr><th>Period</th>${fams.map(f => `<th><i class="famchip" style="background:${f.c}"></i>${esc(f.k)}</th>`).join("")}<th>Total</th></tr></thead><tbody>` +
+    bins.map((b, i) => `<tr><td>${esc(b.label)}</td>${fams.map(f => `<td>${b.counts[f.k] || ""}</td>`).join("")}<td><b>${totals[i]}</b></td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+function select(c, b) {
+  state.sel[c] = b.key;
+  const box = document.getElementById(`list-${c}-box`);
+  document.getElementById(`list-${c}-title`).textContent = `${c === "us" ? "United States" : "Germany"} · ${b.label} · ${b.recs.length} incident${b.recs.length === 1 ? "" : "s"}`;
+  const fams = d => state.mode === "primary" ? [primary(d)] : families(d);
+  document.getElementById(`list-${c}`).innerHTML = b.recs
+    .slice().sort((a, z) => (a._when.month ?? -1) - (z._when.month ?? -1))
+    .map(d => `<tr><td><span class="topictitle">${fams(d).map(f => `<i class="famchip" style="background:${COLOR[f]}" title="${esc(f)}"></i>`).join("")}${esc(d["Type of violence / persecution"])}</span>
+      <div class="desc" style="margin-left:0">${esc(d.ID)} · ${esc(d["Date (as given)"])} · ${esc(d.Place)}${d.State ? ", " + esc(d.State) : d.Region ? " · " + esc(d.Region) : ""}</div>
+      <div style="margin-top:3px">${esc(d.Description)}</div></td>
+      <td class="c" style="width:150px">${esc(d._src)}<br>${esc(d["Page(s)"])}</td></tr>`).join("");
+  box.hidden = false;
+  draw(c);
+  box.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function drawLegend() {
+  document.getElementById("legendtop").innerHTML = FAM.map(f => `<span class="k"><i class="sw" style="background:${f.c}"></i>${esc(f.k)}</span>`).join("");
+}
+const redraw = () => { draw("us"); draw("de"); };
+
+(async function init() {
+  const [us, de] = await Promise.all([fetch("data.json").then(r => r.json()), fetch("germany.json").then(r => r.json())]);
+  DATA.us = us.incidents; DATA.de = de.incidents;
+  for (const c of ["us", "de"]) for (const d of DATA[c]) d._when = parseWhen(d);
+  drawLegend();
+  document.getElementById("bin").addEventListener("change", e => { state.bin = e.target.value; state.sel = {us:null, de:null}; document.querySelectorAll("[id$='-box'][id^='list']").forEach(b => b.hidden = true); redraw(); });
+  document.getElementById("mode").addEventListener("change", e => { state.mode = e.target.value; redraw(); });
+  document.getElementById("markers").addEventListener("change", e => { state.markers = e.target.checked; redraw(); });
+  document.getElementById("tables").addEventListener("change", e => document.body.classList.toggle("tables", e.target.checked));
+  document.querySelectorAll("select.span").forEach(s => s.addEventListener("change", e => { const c = e.target.dataset.c; state.span[c] = e.target.value; state.sel[c] = null; document.getElementById(`list-${c}-box`).hidden = true; draw(c); }));
+  document.querySelectorAll(".closelist").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const c = a.dataset.c; state.sel[c] = null; document.getElementById(`list-${c}-box`).hidden = true; draw(c); }));
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(redraw, 150); });
+  redraw();
+})().catch(err => { document.getElementById("note-us").textContent = "Could not load the data: " + err.message; });
+
+</script>
+</body>
+</html>
